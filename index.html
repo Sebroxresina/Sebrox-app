@@ -501,6 +501,29 @@
     }
     .action-btn.primary { border: none; background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: #1a1208; }
     .action-btn.ghost { border: 1px solid rgba(201,169,110,0.35); background: transparent; color: var(--gold); }
+  
+    /* NIVEL INTERMEDIO */
+    .tabs-2 { margin-top: 8px; }
+    .int-explica {
+      margin-top: 10px; padding: 18px; border-radius: 18px;
+      border: 1px solid rgba(201,169,110,0.2); background: rgba(255,255,255,0.03);
+    }
+    .int-dibujo { display: block; width: 100%; max-width: 240px; margin: 0 auto; }
+    .int-leyenda { display: flex; justify-content: center; gap: 18px; font-size: 11px; color: rgba(255,255,255,0.6); margin: 8px 0 6px; }
+    .int-dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+    .int-explica p { font-size: 13px; color: rgba(255,255,255,0.7); line-height: 1.6; margin-top: 10px; }
+    .int-explica strong { color: var(--gold-light); }
+    .int-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    .int-paso { padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .int-paso-tit { font-size: 13px; font-weight: 700; color: var(--gold-light); }
+    .int-paso-tit span {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 20px; height: 20px; border-radius: 50%; margin-right: 8px;
+      background: var(--gold); color: #1a1208; font-size: 11px;
+    }
+    .int-cuenta { font-size: 14px; color: rgba(255,255,255,0.85); margin-top: 6px; line-height: 1.5; }
+    .int-cuenta b { color: var(--gold); }
+    .int-expl { font-size: 11px; color: rgba(201,169,110,0.6); margin-top: 4px; line-height: 1.5; }
   </style>
 </head>
 <body>
@@ -544,6 +567,9 @@
   <button class="tab-btn active" data-view="calc" onclick="showView('calc')">🧪 Calculadora</button>
   <button class="tab-btn" data-view="presu" onclick="showView('presu')">💰 Presupuestador</button>
   <button class="tab-btn" data-view="vinilos" onclick="showView('vinilos')">🖼️ Vinilos</button>
+</div>
+<div class="tabs tabs-2">
+  <button class="tab-btn" data-view="inter" onclick="showView('inter')">🔐 Nivel intermedio</button>
 </div>
 
 <main>
@@ -1007,6 +1033,142 @@
   </div>
 </div><!-- /view-vinilos -->
 
+<!-- ═══════════════ NIVEL INTERMEDIO ═══════════════ -->
+<div id="view-inter" class="hidden">
+
+  <!-- BLOQUEO CON CLAVE -->
+  <div id="inter-lock" class="presu-intro" style="padding:28px 20px">
+    <div style="font-size:34px">🔐</div>
+    <h2 style="margin-top:8px">Nivel intermedio</h2>
+    <p>Sección exclusiva para alumnos del nivel intermedio de la Programación Sebrox. Pedile la clave a tu profe.</p>
+    <div class="field" style="margin-top:16px">
+      <input type="text" id="inter-clave" placeholder="Clave" autocomplete="off" autocapitalize="characters" spellcheck="false" style="text-align:center;letter-spacing:2px" />
+    </div>
+    <div id="inter-error" class="hidden" style="font-size:12px;color:#e8a07a;margin-top:8px">La clave no es correcta. Revisala e intentá de nuevo.</div>
+    <button class="calc-btn" style="margin-top:14px" onclick="interDesbloquear()">ENTRAR</button>
+  </div>
+
+  <div id="inter-content" class="hidden">
+
+    <div class="presu-intro">
+      <h2>🧴 Portajabón líquido</h2>
+      <p>Revestimos el frasco con resina usando un molde casero de acetato. Esta calculadora te dice cuánta resina preparar y cómo cortar el acetato.</p>
+    </div>
+
+    <!-- CÓMO FUNCIONA -->
+    <section>
+      <div class="section-label">Cómo funciona</div>
+      <div class="int-explica">
+        <svg viewBox="0 0 220 230" class="int-dibujo" aria-label="Frasco dentro del acetato">
+          <!-- resina cuello -->
+          <rect x="45" y="40" width="130" height="34" fill="rgba(201,169,110,0.55)"/>
+          <!-- resina cuerpo -->
+          <rect x="45" y="74" width="130" height="130" fill="rgba(201,169,110,0.55)"/>
+          <!-- frasco: cuello y cuerpo -->
+          <rect x="85" y="40" width="50" height="40" rx="3" fill="#2c1e0a" stroke="rgba(255,255,255,0.7)" stroke-width="2"/>
+          <rect x="55" y="74" width="110" height="130" rx="10" fill="#2c1e0a" stroke="rgba(255,255,255,0.7)" stroke-width="2"/>
+          <!-- aro y rosca -->
+          <rect x="78" y="32" width="64" height="8" rx="2" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2"/>
+          <rect x="88" y="10" width="44" height="22" rx="2" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="2" stroke-dasharray="4 3"/>
+          <!-- acetato -->
+          <line x1="45" y1="34" x2="45" y2="204" stroke="#e8d5b0" stroke-width="3"/>
+          <line x1="175" y1="34" x2="175" y2="204" stroke="#e8d5b0" stroke-width="3"/>
+          <line x1="38" y1="206" x2="182" y2="206" stroke="#e8d5b0" stroke-width="4"/>
+          <!-- textos -->
+          <text x="110" y="62" text-anchor="middle" fill="#e8d5b0" font-size="10" font-family="DM Sans, sans-serif">CUELLO</text>
+          <text x="110" y="140" text-anchor="middle" fill="#e8d5b0" font-size="11" font-family="DM Sans, sans-serif">FRASCO</text>
+          <text x="110" y="226" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="9" font-family="DM Sans, sans-serif">acetato + base sellada con silicona</text>
+        </svg>
+        <div class="int-leyenda">
+          <div><span class="int-dot" style="background:rgba(201,169,110,0.8)"></span>Resina</div>
+          <div><span class="int-dot" style="background:#e8d5b0"></span>Acetato</div>
+        </div>
+        <p>Es como poner un vaso adentro de otro más grande: la resina llena <strong>solo el espacio entre el frasco y el acetato</strong>. Lo calculamos en dos partes:</p>
+        <p><strong>1. Cuerpo:</strong> una capa finita alrededor del frasco (los mm de espesor que elijas).</p>
+        <p><strong>2. Cuello:</strong> ahí el frasco es más angosto, así que la resina rellena todo hasta el acetato y queda más gruesa.</p>
+        <p>La rosca de arriba del aro <strong>no lleva resina</strong>, porque ahí se enrosca la bomba.</p>
+      </div>
+    </section>
+
+    <!-- MEDIDAS -->
+    <section>
+      <div class="section-label">Medidas del frasco</div>
+      <div class="int-grid">
+        <div class="input-wrap"><label for="int-dc">Diámetro cuerpo (cm)</label><input type="text" id="int-dc" inputmode="decimal" value="6,5" /></div>
+        <div class="input-wrap"><label for="int-hc">Alto cuerpo (cm)</label><input type="text" id="int-hc" inputmode="decimal" value="8" /></div>
+        <div class="input-wrap"><label for="int-dn">Diámetro cuello (cm)</label><input type="text" id="int-dn" inputmode="decimal" value="3,5" /></div>
+        <div class="input-wrap"><label for="int-hn">Alto cuello (cm)</label><input type="text" id="int-hn" inputmode="decimal" value="2" /></div>
+      </div>
+      <div class="input-hint">Alto del cuerpo = solo la parte recta. Alto del cuello = hasta debajo del aro.</div>
+
+      <div class="section-label" style="margin-top:20px">Espesor de resina en el cuerpo</div>
+      <div class="resin-grid" id="int-esp-grid">
+        <button class="resin-btn" data-esp="2" onclick="interEspesor(this)"><div class="rb-title">2 mm</div><div class="rb-desc">Más fino</div></button>
+        <button class="resin-btn active" data-esp="3" onclick="interEspesor(this)"><div class="rb-title">3 mm</div><div class="rb-desc">Más firme</div></button>
+      </div>
+
+      <div class="section-label" style="margin-top:20px">Proporción de la resina</div>
+      <div class="resin-grid" id="int-prop-grid">
+        <button class="resin-btn active" data-a="2" data-b="1" onclick="interProp(this)"><div class="rb-title">2 × 1</div></button>
+        <button class="resin-btn" data-a="1" data-b="1" onclick="interProp(this)"><div class="rb-title">1 × 1</div></button>
+        <button class="resin-btn" data-a="60" data-b="40" onclick="interProp(this)"><div class="rb-title">60 / 40</div></button>
+        <button class="resin-btn" data-a="100" data-b="33" onclick="interProp(this)"><div class="rb-title">100 / 33</div></button>
+      </div>
+    </section>
+
+    <button class="calc-btn" onclick="interCalcular()">CALCULAR</button>
+
+    <!-- RESULTADO -->
+    <div id="int-result" class="result-card hidden">
+      <div class="result-header">
+        <div class="rh-title">Cuánta resina preparar</div>
+        <div class="rh-sub" id="int-sub"></div>
+      </div>
+      <div class="result-body">
+        <div class="int-paso">
+          <div class="int-paso-tit"><span>1</span> Cuerpo (capa fina)</div>
+          <div class="int-cuenta" id="int-c1"></div>
+          <div class="int-expl">3,14 × diámetro del frasco × espesor × alto</div>
+        </div>
+        <div class="int-paso">
+          <div class="int-paso-tit"><span>2</span> Cuello (aro grueso)</div>
+          <div class="int-cuenta" id="int-c2"></div>
+          <div class="int-expl">Círculo del acetato menos círculo del cuello, por el alto. El 0,785 es 3,14 ÷ 4: sirve para usar el diámetro directo.</div>
+        </div>
+        <div class="int-paso">
+          <div class="int-paso-tit"><span>3</span> Total en gramos</div>
+          <div class="int-cuenta" id="int-c3"></div>
+          <div class="int-expl">× 1,1 (lo que pesa la resina) y + 10 % de margen para que no falte.</div>
+        </div>
+        <div class="step-row highlight" style="margin-top:6px">
+          <div><div class="sr-label">Resina a preparar</div><div class="sr-note">A + B juntas</div></div>
+          <div class="sr-val" id="int-total"></div>
+        </div>
+        <div class="divider"></div>
+        <div class="comp-grid">
+          <div class="comp-card" style="border:1px solid rgba(201,169,110,0.2)">
+            <div class="cc-sub">Resina base</div><div class="cc-label">Componente A</div>
+            <div class="cc-val" style="color:#c9a96e" id="int-a"></div><div class="cc-unit">gramos</div>
+          </div>
+          <div class="comp-card" style="border:1px solid rgba(139,94,42,0.2)">
+            <div class="cc-sub">Catalizador</div><div class="cc-label">Componente B</div>
+            <div class="cc-val" style="color:#8b5e2a" id="int-b"></div><div class="cc-unit">gramos</div>
+          </div>
+        </div>
+
+        <div class="int-paso" style="margin-top:18px">
+          <div class="int-paso-tit"><span>✂</span> Cortar el acetato</div>
+          <div class="int-cuenta" id="int-acet"></div>
+          <div class="int-expl" id="int-acet-expl"></div>
+        </div>
+
+        <div id="int-aviso" class="tip-box"></div>
+      </div>
+    </div>
+
+  </div>
+</div><!-- /view-inter -->
+
   <!-- FOOTER -->
   <div class="footer">
     <strong>SEBROX</strong>
@@ -1256,6 +1418,7 @@
     document.getElementById('view-calc').classList.toggle('hidden', view !== 'calc');
     document.getElementById('view-presu').classList.toggle('hidden', view !== 'presu');
     document.getElementById('view-vinilos').classList.toggle('hidden', view !== 'vinilos');
+    document.getElementById('view-inter').classList.toggle('hidden', view !== 'inter');
     if (view === 'vinilos') abrirVinilos();
     window.scrollTo({ top: 0 });
   }
@@ -2940,6 +3103,96 @@
     const swBlob = new Blob([swCode], { type: 'application/javascript' });
     const swUrl = URL.createObjectURL(swBlob);
     navigator.serviceWorker.register(swUrl).catch(() => {});
+  }
+</script>
+
+<script>
+  // ─── NIVEL INTERMEDIO (con clave) ────────────────────────
+  const INTER_KEY = 'sebrox-intermedio';
+  const INTER_SIG = 326144906550987; // firma de la clave (no se guarda la clave en texto)
+  let interEsp = 3, interA = 2, interB = 1;
+
+  function interNormalizar(v) {
+    return String(v || '').toUpperCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Z0-9]/g, '');
+  }
+  function interClaveOk(v) { return cyrb53('SBXINT|' + interNormalizar(v)) === INTER_SIG; }
+  function interAplicar() {
+    let ok = !!window.__interUnlocked;
+    try { ok = ok || localStorage.getItem(INTER_KEY) === String(INTER_SIG); } catch (e) {}
+    try { ok = ok || document.cookie.includes(INTER_KEY + '=' + INTER_SIG); } catch (e) {}
+    document.getElementById('inter-lock').classList.toggle('hidden', ok);
+    document.getElementById('inter-content').classList.toggle('hidden', !ok);
+  }
+  function interDesbloquear() {
+    const err = document.getElementById('inter-error');
+    if (!interClaveOk(document.getElementById('inter-clave').value)) { err.classList.remove('hidden'); return; }
+    err.classList.add('hidden');
+    window.__interUnlocked = true;
+    try { localStorage.setItem(INTER_KEY, String(INTER_SIG)); } catch (e) {}
+    try { document.cookie = `${INTER_KEY}=${INTER_SIG}; max-age=315360000; path=/; SameSite=Lax`; } catch (e) {}
+    interAplicar();
+  }
+  document.getElementById('inter-clave').addEventListener('keydown', e => { if (e.key === 'Enter') interDesbloquear(); });
+  interAplicar();
+
+  function interEspesor(btn) {
+    document.querySelectorAll('#int-esp-grid .resin-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    interEsp = parseFloat(btn.dataset.esp);
+  }
+  function interProp(btn) {
+    document.querySelectorAll('#int-prop-grid .resin-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    interA = parseFloat(btn.dataset.a); interB = parseFloat(btn.dataset.b);
+  }
+
+  function interCalcular() {
+    const n = v => fmtNum(v);
+    const dc = parseDec(document.getElementById('int-dc').value);
+    const hc = parseDec(document.getElementById('int-hc').value);
+    const dn = parseDec(document.getElementById('int-dn').value);
+    const hn = parseDec(document.getElementById('int-hn').value);
+    if (![dc, hc, dn, hn].every(x => x >= 0) || !(dc > 0) || !(hc > 0)) {
+      alert('Por favor completá las medidas correctamente.'); return;
+    }
+    if (dn >= dc) { alert('El diámetro del cuello tiene que ser más chico que el del cuerpo.'); return; }
+
+    const e = interEsp / 10;            // espesor en cm
+    const da = dc + 2 * e;              // diámetro del acetato
+    const mlCuerpo = 3.14 * dc * e * hc;
+    const mlCuello = 0.785 * (da * da - dn * dn) * hn;
+    const ml = mlCuerpo + mlCuello;
+    const g = ml * 1.1;
+    const total = Math.round(g * 1.1 / 5) * 5; // redondeado de a 5 g
+
+    document.getElementById('int-sub').textContent =
+      `Frasco ${n(dc)} cm · cuello ${n(dn)} cm · espesor ${interEsp} mm`;
+    document.getElementById('int-c1').innerHTML =
+      `3,14 × ${n(dc)} × ${n(e)} × ${n(hc)} = <b>${n(mlCuerpo)} ml</b>`;
+    document.getElementById('int-c2').innerHTML = hn > 0
+      ? `0,785 × (${n(da)}² − ${n(dn)}²) × ${n(hn)} = <b>${n(mlCuello)} ml</b>`
+      : `Sin cuello = <b>0 ml</b>`;
+    document.getElementById('int-c3').innerHTML =
+      `${n(mlCuerpo)} + ${n(mlCuello)} = ${n(ml)} ml → × 1,1 = ${n(g)} g → + 10 % = <b>${total} g</b>`;
+    document.getElementById('int-total').textContent = total + ' g';
+    document.getElementById('int-a').textContent = fmtNum(total * interA / (interA + interB));
+    document.getElementById('int-b').textContent = fmtNum(total * interB / (interA + interB));
+
+    const largo = 3.14 * da;
+    const alto = hc + hn + 1;
+    document.getElementById('int-acet').innerHTML =
+      `Tira de <b>${n(largo + 2)} cm</b> de largo × <b>${n(alto)} cm</b> de alto`;
+    document.getElementById('int-acet-expl').textContent =
+      `Diámetro del acetato: ${n(dc)} + 2 × ${n(e)} = ${n(da)} cm. Largo: 3,14 × ${n(da)} = ${n(largo)} cm + 2 cm para superponer las puntas y cerrar con cinta. Alto: ${n(hc + hn)} cm + 1 cm de borde para colar sin derramar.`;
+
+    const espCuello = (da - dn) / 2;
+    document.getElementById('int-aviso').innerHTML = espCuello > 1
+      ? `⚠️ <strong>Ojo con el cuello:</strong> ahí la resina queda con unos <strong>${n(espCuello)} cm</strong> de espesor. Supera el límite de 1 cm de la resina artesanal: usá una resina de alto espesor (por ejemplo, de colada profunda hasta 2,54 cm).`
+      : `💡 <strong>Tip Sebrox:</strong> colá despacio y siempre por el mismo punto, así la resina sube de abajo hacia arriba y empuja el aire.`;
+
+    const card = document.getElementById('int-result');
+    card.classList.remove('hidden');
+    setTimeout(() => card.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 100);
   }
 </script>
 </body>
