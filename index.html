@@ -11,29 +11,9 @@
   <meta name="description" content="Calculadora profesional de resina epoxi — Sebrox Diseños & Cursos" />
   <title>Sebrox App</title>
 
-  <!-- PWA Manifest inline -->
-  <script>
-    const manifest = {
-      name: "Sebrox App",
-      short_name: "Sebrox",
-      description: "Calculadora de resina epoxi profesional",
-      start_url: ".",
-      display: "standalone",
-      background_color: "#1a1208",
-      theme_color: "#1a1208",
-      orientation: "portrait",
-      icons: [
-        { src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Ccircle cx='96' cy='96' r='96' fill='%23f5e9d0'/%3E%3Ctext x='96' y='138' text-anchor='middle' font-size='150' font-family='serif' font-weight='900' fill='%231a1208'%3ES%3C/text%3E%3Ctext x='96' y='116' text-anchor='middle' font-size='58' font-family='serif' font-weight='900' fill='%238b3a1a' opacity='0.9'%3Ex%3C/text%3E%3C/svg%3E", sizes: "192x192", type: "image/svg+xml" },
-        { src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Ccircle cx='256' cy='256' r='256' fill='%23f5e9d0'/%3E%3Ctext x='256' y='370' text-anchor='middle' font-size='400' font-family='serif' font-weight='900' fill='%231a1208'%3ES%3C/text%3E%3Ctext x='256' y='310' text-anchor='middle' font-size='155' font-family='serif' font-weight='900' fill='%238b3a1a' opacity='0.9'%3Ex%3C/text%3E%3C/svg%3E", sizes: "512x512", type: "image/svg+xml" }
-      ]
-    };
-    const blob = new Blob([JSON.stringify(manifest)], {type: 'application/json'});
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('link');
-    link.rel = 'manifest';
-    link.href = url;
-    document.head.appendChild(link);
-  </script>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -661,8 +641,9 @@
     </div>
   </div>
 
-  <!-- CRONÓMETRO -->
-  <section>
+  <!-- CRONÓMETRO (es uno solo: se muestra en Calculadora y en Nivel intermedio) -->
+  <div id="calc-timer-slot">
+  <section id="timer-section">
     <div class="section-label">Cronómetro de trabajo</div>
 
     <div class="timer-idle" id="timer-idle">
@@ -698,6 +679,7 @@
       <button class="new-session-btn" onclick="resetTimer()">Nueva sesión</button>
     </div>
   </section>
+  </div><!-- /calc-timer-slot -->
 </div><!-- /view-calc -->
 
 <!-- ═══════════════ PRESUPUESTOS ═══════════════ -->
@@ -1166,6 +1148,7 @@
       </div>
     </div>
 
+    <div id="inter-timer-slot"></div>
   </div>
 </div><!-- /view-inter -->
 
@@ -1419,6 +1402,10 @@
     document.getElementById('view-presu').classList.toggle('hidden', view !== 'presu');
     document.getElementById('view-vinilos').classList.toggle('hidden', view !== 'vinilos');
     document.getElementById('view-inter').classList.toggle('hidden', view !== 'inter');
+    // El cronómetro es el mismo: se mueve a la sección que se está viendo y sigue corriendo
+    const reloj = document.getElementById('timer-section');
+    if (view === 'inter') document.getElementById('inter-timer-slot').appendChild(reloj);
+    if (view === 'calc') document.getElementById('calc-timer-slot').appendChild(reloj);
     if (view === 'vinilos') abrirVinilos();
     window.scrollTo({ top: 0 });
   }
