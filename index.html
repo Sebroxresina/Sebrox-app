@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#1a1208" />
+  <meta name="theme-color" content="#4A2613" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Sebrox" />
@@ -17,32 +17,34 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <!-- Playfair y DM Sans se siguen cargando solo para el PDF del presupuesto -->
 
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --gold: #c9a96e;
-      --gold-light: #e8d5b0;
-      --gold-dark: #8b5e2a;
-      --bg: #1a1208;
+      --gold: #A8702E;
+      --gold-light: #6E321C;
+      --gold-dark: #7A4A1A;
+      --bg: #F6EBD6;
+      --ink: #3B2412;
       --bg2: #2c1e0a;
-      --serif: 'Playfair Display', serif;
-      --sans: 'DM Sans', sans-serif;
+      --serif: 'Fira Sans', sans-serif;
+      --sans: 'Fira Sans', sans-serif;
     }
 
     html, body {
       height: 100%;
       background: var(--bg);
-      color: white;
+      color: #3B2412;
       font-family: var(--sans);
       -webkit-font-smoothing: antialiased;
       overscroll-behavior: none;
     }
 
     body {
-      background: linear-gradient(145deg, #1a1208 0%, #2c1e0a 40%, #1a1208 100%);
+      background: linear-gradient(180deg, #F8EEDC 0%, #F3E4C8 100%);
       min-height: 100vh;
       padding-bottom: env(safe-area-inset-bottom, 24px);
     }
@@ -52,15 +54,15 @@
       display: none;
       position: fixed;
       bottom: 0; left: 0; right: 0;
-      background: linear-gradient(135deg, #2c1e0a, #1a1208);
-      border-top: 1px solid rgba(201,169,110,0.3);
+      background: #FFFDF8;
+      border-top: 1px solid rgba(139,74,34,0.3);
       padding: 16px 20px calc(16px + env(safe-area-inset-bottom, 0px));
       z-index: 100;
       gap: 12px;
       align-items: center;
     }
     #install-banner.show { display: flex; }
-    #install-banner p { flex: 1; font-size: 13px; color: rgba(255,255,255,0.7); line-height: 1.4; }
+    #install-banner p { flex: 1; font-size: 13px; color: rgba(59,36,18,0.88); line-height: 1.4; }
     #install-banner strong { color: var(--gold); }
     #install-btn {
       background: linear-gradient(135deg, var(--gold), var(--gold-dark));
@@ -72,7 +74,7 @@
     }
     #dismiss-btn {
       background: none; border: none;
-      color: rgba(255,255,255,0.3);
+      color: rgba(59,36,18,0.6);
       font-size: 20px; cursor: pointer; padding: 4px;
     }
 
@@ -89,8 +91,8 @@
     }
     #ios-guide.show { display: flex; }
     .ios-card {
-      background: linear-gradient(135deg, #2c1e0a, #1a1208);
-      border: 1px solid rgba(201,169,110,0.3);
+      background: #FFFDF8;
+      border: 1px solid rgba(139,74,34,0.3);
       border-radius: 20px;
       padding: 28px 24px;
       max-width: 400px;
@@ -100,9 +102,9 @@
     .ios-card h3 { font-family: var(--serif); color: var(--gold-light); font-size: 20px; margin-bottom: 16px; }
     .ios-step { display: flex; align-items: flex-start; gap: 12px; text-align: left; margin-bottom: 14px; }
     .ios-num { background: var(--gold); color: #1a1208; border-radius: 50%; width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; flex-shrink: 0; margin-top: 1px; }
-    .ios-step p { font-size: 14px; color: rgba(255,255,255,0.7); line-height: 1.5; }
+    .ios-step p { font-size: 14px; color: rgba(59,36,18,0.88); line-height: 1.5; }
     .ios-step p strong { color: var(--gold-light); }
-    .ios-close { margin-top: 20px; background: none; border: 1px solid rgba(201,169,110,0.3); color: var(--gold); padding: 12px 28px; border-radius: 50px; font-size: 14px; cursor: pointer; width: 100%; }
+    .ios-close { margin-top: 20px; background: none; border: 1px solid rgba(139,74,34,0.3); color: var(--gold); padding: 12px 28px; border-radius: 50px; font-size: 14px; cursor: pointer; width: 100%; }
 
     /* HEADER */
     .header {
@@ -110,7 +112,7 @@
       padding: 48px 24px 24px;
       padding-top: calc(48px + env(safe-area-inset-top, 0px));
       text-align: center;
-      border-bottom: 1px solid rgba(201,169,110,0.15);
+      border-bottom: 1px solid rgba(139,74,34,0.25);
     }
     .logo-circle {
       width: 90px; height: 90px;
@@ -119,7 +121,7 @@
       filter: drop-shadow(0 4px 18px rgba(201,169,110,0.35));
     }
     .header h1 { font-size: 22px; font-family: var(--serif); font-weight: 700; letter-spacing: 4px; color: var(--gold-light); }
-    .header p { font-size: 11px; letter-spacing: 3px; color: rgba(201,169,110,0.6); text-transform: uppercase; margin-top: 4px; }
+    .header p { font-size: 11px; letter-spacing: 3px; color: rgba(122,74,26,0.85); text-transform: uppercase; margin-top: 4px; }
 
     /* MAIN */
     main { max-width: 480px; margin: 0 auto; padding: 0 20px; }
@@ -135,9 +137,9 @@
     .resin-btn {
       flex: 1 1 80px;
       padding: 12px 8px; border-radius: 12px;
-      border: 2px solid rgba(255,255,255,0.08);
-      background: rgba(255,255,255,0.04);
-      color: rgba(255,255,255,0.5);
+      border: 2px solid rgba(139,74,34,0.2);
+      background: #FFFFFF;
+      color: rgba(59,36,18,0.72);
       cursor: pointer; transition: all 0.2s; text-align: center;
       -webkit-tap-highlight-color: transparent;
     }
@@ -152,28 +154,28 @@
 
     /* INPUTS */
     .inputs-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 10px; }
-    .input-wrap label { display: block; font-size: 10px; color: rgba(255,255,255,0.35); margin-bottom: 6px; letter-spacing: 1px; text-transform: uppercase; }
+    .input-wrap label { display: block; font-size: 10px; color: rgba(59,36,18,0.6); margin-bottom: 6px; letter-spacing: 1px; text-transform: uppercase; }
     .input-wrap input {
       width: 100%; padding: 12px 10px; border-radius: 10px;
-      border: 1px solid rgba(201,169,110,0.2);
-      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(139,74,34,0.25);
+      background: #FFFFFF;
       color: var(--gold-light); font-size: 16px; font-family: var(--sans);
       outline: none; text-align: center;
       transition: border-color 0.2s;
       -webkit-appearance: none;
     }
-    .input-wrap input:focus { border-color: rgba(201,169,110,0.6); }
+    .input-wrap input:focus { border-color: rgba(139,74,34,0.6); }
     .unit-toggle {
       display: grid; grid-template-columns: 1fr 1fr; margin-top: 6px;
-      border: 1px solid rgba(201,169,110,0.25); border-radius: 8px; overflow: hidden;
+      border: 1px solid rgba(139,74,34,0.25); border-radius: 8px; overflow: hidden;
     }
     .unit-toggle button {
       padding: 6px 0; border: none; background: transparent;
-      color: rgba(255,255,255,0.4); font-family: var(--sans); font-size: 12px; font-weight: 700;
+      color: rgba(59,36,18,0.6); font-family: var(--sans); font-size: 12px; font-weight: 700;
       cursor: pointer; -webkit-tap-highlight-color: transparent;
     }
     .unit-toggle button.active { background: rgba(201,169,110,0.25); color: var(--gold-light); }
-    .input-hint { font-size: 11px; color: rgba(201,169,110,0.5); margin-top: 8px; text-align: right; }
+    .input-hint { font-size: 11px; color: rgba(122,74,26,0.85); margin-top: 8px; text-align: right; }
 
     /* CALC BUTTON */
     .calc-btn {
@@ -191,7 +193,7 @@
     /* RESULT */
     .result-card {
       margin-top: 28px; border-radius: 18px;
-      border: 1px solid rgba(201,169,110,0.25);
+      border: 1px solid rgba(139,74,34,0.25);
       background: linear-gradient(135deg, rgba(201,169,110,0.08), rgba(139,94,42,0.06));
       overflow: hidden;
       animation: fadeIn 0.3s ease;
@@ -201,19 +203,19 @@
     .result-header {
       background: linear-gradient(135deg, rgba(201,169,110,0.15), rgba(139,94,42,0.1));
       padding: 16px 20px;
-      border-bottom: 1px solid rgba(201,169,110,0.15);
+      border-bottom: 1px solid rgba(139,74,34,0.25);
     }
     .result-header .rh-title { font-size: 12px; letter-spacing: 2px; color: var(--gold); text-transform: uppercase; }
-    .result-header .rh-sub { font-size: 11px; color: rgba(255,255,255,0.4); margin-top: 3px; }
+    .result-header .rh-sub { font-size: 11px; color: rgba(59,36,18,0.6); margin-top: 3px; }
     .result-body { padding: 20px; }
 
     .step-row {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.04);
+      padding: 8px 0; border-bottom: 1px solid rgba(139,74,34,0.2);
     }
-    .step-row .sr-label { font-size: 12px; color: rgba(255,255,255,0.5); }
-    .step-row .sr-note { font-size: 10px; color: rgba(201,169,110,0.4); margin-top: 2px; }
-    .step-row .sr-val { white-space: nowrap; padding-left: 10px; font-size: 14px; font-family: var(--serif); font-weight: 700; color: rgba(255,255,255,0.7); }
+    .step-row .sr-label { font-size: 12px; color: rgba(59,36,18,0.72); }
+    .step-row .sr-note { font-size: 10px; color: rgba(122,74,26,0.85); margin-top: 2px; }
+    .step-row .sr-val { white-space: nowrap; padding-left: 10px; font-size: 14px; font-family: var(--serif); font-weight: 700; color: rgba(59,36,18,0.88); }
     .step-row.highlight .sr-label { font-size: 14px; color: var(--gold-light); font-weight: 700; }
     .step-row.highlight .sr-val { font-size: 18px; color: var(--gold); }
 
@@ -221,37 +223,37 @@
 
     .comp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .comp-card {
-      background: rgba(0,0,0,0.2); border-radius: 14px;
+      background: rgba(139,90,40,0.07); border-radius: 14px;
       padding: 16px 12px; text-align: center;
     }
-    .comp-card .cc-sub { font-size: 10px; letter-spacing: 1px; color: rgba(255,255,255,0.4); text-transform: uppercase; margin-bottom: 4px; }
-    .comp-card .cc-label { font-size: 12px; color: rgba(255,255,255,0.6); margin-bottom: 10px; }
+    .comp-card .cc-sub { font-size: 10px; letter-spacing: 1px; color: rgba(59,36,18,0.6); text-transform: uppercase; margin-bottom: 4px; }
+    .comp-card .cc-label { font-size: 12px; color: rgba(59,36,18,0.72); margin-bottom: 10px; }
     .comp-card .cc-val { font-size: 28px; font-family: var(--serif); font-weight: 700; }
-    .comp-card .cc-unit { font-size: 11px; color: rgba(255,255,255,0.3); margin-top: 2px; }
+    .comp-card .cc-unit { font-size: 11px; color: rgba(59,36,18,0.6); margin-top: 2px; }
 
     .uv-card {
       background: rgba(201,169,110,0.08); border-radius: 12px;
       padding: 16px; text-align: center;
     }
-    .uv-card .uv-label { font-size: 13px; color: rgba(255,255,255,0.5); margin-bottom: 6px; }
+    .uv-card .uv-label { font-size: 13px; color: rgba(59,36,18,0.72); margin-bottom: 6px; }
     .uv-card .uv-val { font-size: 28px; font-family: var(--serif); color: var(--gold-light); font-weight: 700; }
-    .uv-card .uv-note { font-size: 11px; color: rgba(201,169,110,0.6); margin-top: 4px; }
+    .uv-card .uv-note { font-size: 11px; color: rgba(122,74,26,0.85); margin-top: 4px; }
 
     .tip-box {
       margin-top: 14px; padding: 12px 14px;
-      background: rgba(0,0,0,0.2); border-radius: 10px;
-      font-size: 11px; color: rgba(201,169,110,0.6); line-height: 1.6;
+      background: rgba(139,90,40,0.07); border-radius: 10px;
+      font-size: 11px; color: rgba(122,74,26,0.85); line-height: 1.6;
     }
     .tip-box strong { color: var(--gold); }
 
     /* TIMER */
     .timer-idle {
       margin-top: 14px; border-radius: 18px;
-      border: 1px solid rgba(201,169,110,0.2);
-      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(139,74,34,0.25);
+      background: #FFFFFF;
       padding: 28px 20px; text-align: center;
     }
-    .timer-idle p { font-size: 13px; color: rgba(255,255,255,0.4); margin-bottom: 20px; line-height: 1.7; }
+    .timer-idle p { font-size: 13px; color: rgba(59,36,18,0.6); margin-bottom: 20px; line-height: 1.7; }
     .timer-idle span.t1 { color: var(--gold); }
     .timer-idle span.t2 { color: var(--gold-light); }
 
@@ -272,31 +274,31 @@
       transition: all 0.4s;
     }
     .timer-active.mezcla {
-      border: 1px solid rgba(201,169,110,0.3);
+      border: 1px solid rgba(139,74,34,0.3);
       background: linear-gradient(135deg, rgba(201,169,110,0.08), rgba(139,94,42,0.05));
     }
     .timer-active.ventana {
       border: 1px solid rgba(232,213,176,0.3);
       background: linear-gradient(135deg, rgba(232,213,176,0.08), rgba(201,169,110,0.05));
     }
-    .timer-active .ta-note { margin-top: 16px; font-size: 12px; color: rgba(255,255,255,0.4); line-height: 1.6; }
+    .timer-active .ta-note { margin-top: 16px; font-size: 12px; color: rgba(59,36,18,0.6); line-height: 1.6; }
 
     .reset-btn {
       margin-top: 20px; padding: 10px 24px; border-radius: 50px;
-      border: 1px solid rgba(255,255,255,0.15); background: transparent;
-      color: rgba(255,255,255,0.4); font-size: 12px; cursor: pointer; letter-spacing: 1px;
+      border: 1px solid rgba(139,74,34,0.2); background: transparent;
+      color: rgba(59,36,18,0.6); font-size: 12px; cursor: pointer; letter-spacing: 1px;
       -webkit-tap-highlight-color: transparent;
     }
 
     .timer-done {
       margin-top: 14px; border-radius: 18px;
-      border: 1px solid rgba(201,169,110,0.3);
+      border: 1px solid rgba(139,74,34,0.3);
       background: linear-gradient(135deg, rgba(201,169,110,0.1), rgba(139,94,42,0.08));
       padding: 32px 20px; text-align: center;
     }
     .timer-done .td-emoji { font-size: 40px; margin-bottom: 12px; }
     .timer-done h3 { font-family: var(--serif); font-size: 18px; color: var(--gold-light); font-weight: 700; }
-    .timer-done p { font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 8px; line-height: 1.6; }
+    .timer-done p { font-size: 12px; color: rgba(59,36,18,0.6); margin-top: 8px; line-height: 1.6; }
     .new-session-btn {
       margin-top: 20px; padding: 12px 28px; border-radius: 50px;
       border: 2px solid var(--gold); background: transparent;
@@ -309,10 +311,10 @@
     /* FOOTER */
     .footer {
       margin-top: 48px; text-align: center;
-      font-size: 11px; color: rgba(201,169,110,0.3);
+      font-size: 11px; color: rgba(122,74,26,0.85);
       letter-spacing: 1px; line-height: 2; padding-bottom: 20px;
     }
-    .footer strong { font-family: var(--serif); font-size: 14px; color: rgba(201,169,110,0.5); display: block; margin-bottom: 4px; }
+    .footer strong { font-family: var(--serif); font-size: 14px; color: rgba(122,74,26,0.85); display: block; margin-bottom: 4px; }
 
     section { margin-top: 28px; }
     section:first-child { margin-top: 32px; }
@@ -331,9 +333,9 @@
     }
     .tab-btn {
       flex: 1; padding: 12px 4px; border-radius: 12px; white-space: nowrap;
-      border: 1px solid rgba(201,169,110,0.2);
-      background: rgba(255,255,255,0.04);
-      color: rgba(255,255,255,0.5);
+      border: 1px solid rgba(139,74,34,0.25);
+      background: #FFFFFF;
+      color: rgba(59,36,18,0.72);
       font-family: var(--sans); font-size: 12px; font-weight: 700; letter-spacing: 0.3px;
       cursor: pointer; transition: all 0.2s;
       -webkit-tap-highlight-color: transparent;
@@ -347,52 +349,52 @@
     /* PRESUPUESTOS */
     .presu-intro {
       margin-top: 28px; padding: 20px; border-radius: 18px; text-align: center;
-      border: 1px solid rgba(201,169,110,0.25);
+      border: 1px solid rgba(139,74,34,0.25);
       background: linear-gradient(135deg, rgba(201,169,110,0.1), rgba(139,94,42,0.06));
     }
     .presu-intro h2 { font-family: var(--serif); font-size: 19px; color: var(--gold-light); line-height: 1.3; }
-    .presu-intro p { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 8px; line-height: 1.6; }
+    .presu-intro p { font-size: 12px; color: rgba(59,36,18,0.72); margin-top: 8px; line-height: 1.6; }
 
     .field { margin-top: 10px; }
-    .field label { display: block; font-size: 10px; color: rgba(255,255,255,0.35); margin-bottom: 6px; letter-spacing: 1px; text-transform: uppercase; }
+    .field label { display: block; font-size: 10px; color: rgba(59,36,18,0.6); margin-bottom: 6px; letter-spacing: 1px; text-transform: uppercase; }
     .field input, .field select, .acc-row input {
       width: 100%; padding: 12px 10px; border-radius: 10px;
-      border: 1px solid rgba(201,169,110,0.2);
-      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(139,74,34,0.25);
+      background: #FFFFFF;
       color: var(--gold-light); font-size: 16px; font-family: var(--sans);
       outline: none; -webkit-appearance: none; appearance: none;
       transition: border-color 0.2s;
     }
-    .field select { background-color: #2c1e0a; text-align: center; }
-    .field input:focus, .acc-row input:focus { border-color: rgba(201,169,110,0.6); }
+    .field select { background-color: #FFFFFF; text-align: center; }
+    .field input:focus, .acc-row input:focus { border-color: rgba(139,74,34,0.6); }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .grid-kit { display: grid; grid-template-columns: 1fr 76px 1fr; gap: 10px; }
 
     .use-calc-btn {
       margin-top: 8px; background: none;
-      border: 1px dashed rgba(201,169,110,0.4); color: var(--gold);
+      border: 1px dashed rgba(139,74,34,0.4); color: var(--gold);
       padding: 8px 14px; border-radius: 50px; font-size: 12px; cursor: pointer;
       -webkit-tap-highlight-color: transparent;
     }
 
     .acc-row {
       margin-top: 10px; padding: 10px; border-radius: 12px;
-      border: 1px solid rgba(201,169,110,0.15); background: rgba(0,0,0,0.15);
+      border: 1px solid rgba(139,74,34,0.25); background: rgba(139,90,40,0.07);
     }
     .acc-top { display: grid; grid-template-columns: 1fr 30px; gap: 6px; align-items: center; }
     .acc-nums { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 6px; margin-top: 8px; }
-    .acc-nums label { display: block; font-size: 9px; color: rgba(255,255,255,0.4); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; text-align: center; }
+    .acc-nums label { display: block; font-size: 9px; color: rgba(59,36,18,0.6); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; text-align: center; }
     .acc-row input { padding: 10px 8px; font-size: 15px; }
     .acc-row input.num { text-align: center; }
-    .acc-calc { font-size: 11px; color: rgba(201,169,110,0.7); margin-top: 8px; text-align: right; min-height: 14px; }
+    .acc-calc { font-size: 11px; color: rgba(122,74,26,0.85); margin-top: 8px; text-align: right; min-height: 14px; }
     .acc-del {
-      background: none; border: none; color: rgba(255,255,255,0.3);
+      background: none; border: none; color: rgba(59,36,18,0.6);
       font-size: 18px; cursor: pointer; padding: 4px;
       -webkit-tap-highlight-color: transparent;
     }
     .add-acc-btn {
       width: 100%; margin-top: 10px; padding: 12px; border-radius: 12px;
-      border: 1px dashed rgba(201,169,110,0.35); background: transparent;
+      border: 1px dashed rgba(139,74,34,0.35); background: transparent;
       color: var(--gold); font-size: 13px; font-weight: 600; cursor: pointer;
       -webkit-tap-highlight-color: transparent;
     }
@@ -400,12 +402,12 @@
     .price-hero { text-align: center; padding: 6px 0 4px; }
     .price-hero .ph-label { font-size: 11px; letter-spacing: 2px; color: var(--gold); text-transform: uppercase; }
     .price-hero .ph-val { font-family: var(--serif); font-size: 38px; font-weight: 900; color: var(--gold-light); margin-top: 6px; }
-    .price-hero .ph-sub { font-size: 12px; color: rgba(255,255,255,0.45); margin-top: 4px; }
+    .price-hero .ph-sub { font-size: 12px; color: rgba(59,36,18,0.6); margin-top: 4px; }
 
     .perfil {
       width: 100%; text-align: left; margin-top: 10px; padding: 14px 16px;
-      border-radius: 14px; border: 2px solid rgba(255,255,255,0.08);
-      background: rgba(0,0,0,0.2); color: #fff; cursor: pointer;
+      border-radius: 14px; border: 2px solid rgba(139,74,34,0.2);
+      background: rgba(139,90,40,0.07); color: #3B2412; cursor: pointer;
       font-family: var(--sans); transition: all 0.2s;
       -webkit-tap-highlight-color: transparent;
     }
@@ -423,7 +425,7 @@
     .vin-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 10px; }
     .vin-tile {
       position: relative; aspect-ratio: 1; border-radius: 12px; overflow: hidden; cursor: pointer;
-      border: 1px solid rgba(201,169,110,0.2); background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(139,74,34,0.25); background: #FFFFFF;
       -webkit-tap-highlight-color: transparent; padding: 0;
     }
     .vin-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -435,33 +437,33 @@
     }
     .vin-upload {
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
-      border: 1px dashed rgba(201,169,110,0.5); color: var(--gold); font-size: 11px; font-weight: 700; text-align: center;
+      border: 1px dashed rgba(139,74,34,0.5); color: var(--gold); font-size: 11px; font-weight: 700; text-align: center;
     }
     .vin-upload .vu-ico { font-size: 22px; }
-    .vin-msg { grid-column: 1 / -1; font-size: 12px; color: rgba(255,255,255,0.45); text-align: center; padding: 14px 4px; line-height: 1.6; }
+    .vin-msg { grid-column: 1 / -1; font-size: 12px; color: rgba(59,36,18,0.6); text-align: center; padding: 14px 4px; line-height: 1.6; }
     .vin-preview-box { margin-top: 10px; padding: 16px; border-radius: 14px; background: rgba(0,0,0,0.25); text-align: center; }
     #vin-preview { max-width: 100%; box-shadow: 0 4px 18px rgba(0,0,0,0.5); background: #fff; }
-    .vin-sel-nombre { font-size: 11px; color: rgba(255,255,255,0.5); margin-top: 8px; }
+    .vin-sel-nombre { font-size: 11px; color: rgba(59,36,18,0.72); margin-top: 8px; }
     .vin-calidad { margin-top: 12px; padding: 10px 12px; border-radius: 10px; font-size: 12px; line-height: 1.5; }
     .vin-calidad.ok { background: rgba(168,213,162,0.12); color: #a8d5a2; }
     .vin-calidad.media { background: rgba(232,213,176,0.12); color: var(--gold-light); }
-    .vin-calidad.baja { background: rgba(232,160,122,0.14); color: #e8a07a; }
-    .vb-row { margin-top: 10px; font-size: 12px; color: rgba(255,255,255,0.7); }
+    .vin-calidad.baja { background: rgba(232,160,122,0.14); color:#A9471F; }
+    .vb-row { margin-top: 10px; font-size: 12px; color: rgba(59,36,18,0.88); }
     .vb-chips { display: flex; gap: 6px; margin-top: 6px; }
-    .vb-chip { flex: 1; padding: 9px 4px; border-radius: 10px; border: 2px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.04); color: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .vb-chip { flex: 1; padding: 9px 4px; border-radius: 10px; border: 2px solid rgba(139,74,34,0.2); background: #FFFFFF; color: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
     .vb-chip.active { border-color: var(--gold); background: linear-gradient(135deg, rgba(201,169,110,0.2), rgba(139,94,42,0.15)); color: var(--gold-light); }
-    .vb-nota { margin-top: 8px; font-size: 11px; line-height: 1.5; color: rgba(201,169,110,0.7); }
+    .vb-nota { margin-top: 8px; font-size: 11px; line-height: 1.5; color: rgba(122,74,26,0.85); }
     .vin-plancha-canvas { width: 100%; aspect-ratio: 1; background: #fff; border-radius: 4px; display: block; }
-    .vin-item { display: grid; grid-template-columns: 44px 1fr auto; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .vin-item { display: grid; grid-template-columns: 44px 1fr auto; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid rgba(139,74,34,0.2); }
     .vin-item img { width: 44px; height: 44px; object-fit: cover; border-radius: 6px; background: #fff; }
-    .vin-item .vi-nombre { font-size: 13px; color: rgba(255,255,255,0.8); }
-    .vin-item .vi-det { font-size: 11px; color: rgba(201,169,110,0.7); }
+    .vin-item .vi-nombre { font-size: 13px; color: rgba(59,36,18,0.88); }
+    .vin-item .vi-det { font-size: 11px; color: rgba(122,74,26,0.85); }
 
     .tipo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .tipo-btn {
       padding: 12px 8px; border-radius: 12px; text-align: center; cursor: pointer;
-      border: 2px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.04);
-      color: rgba(255,255,255,0.5); font-family: var(--sans); transition: all 0.2s;
+      border: 2px solid rgba(139,74,34,0.2); background: #FFFFFF;
+      color: rgba(59,36,18,0.72); font-family: var(--sans); transition: all 0.2s;
       -webkit-tap-highlight-color: transparent;
     }
     .tipo-btn.active { border-color: var(--gold); background: linear-gradient(135deg, rgba(201,169,110,0.2), rgba(139,94,42,0.15)); color: var(--gold-light); }
@@ -470,8 +472,8 @@
 
     .perfil .pf-mult { font-size: 10px; color: var(--gold); letter-spacing: 1px; margin-left: 6px; }
     .perfil .pf-price { font-family: var(--serif); font-size: 22px; font-weight: 700; color: var(--gold); white-space: nowrap; }
-    .perfil .pf-desc { font-size: 11px; color: rgba(255,255,255,0.45); margin-top: 6px; line-height: 1.5; }
-    .perfil .pf-detail { font-size: 11px; color: rgba(201,169,110,0.7); margin-top: 6px; }
+    .perfil .pf-desc { font-size: 11px; color: rgba(59,36,18,0.6); margin-top: 6px; line-height: 1.5; }
+    .perfil .pf-detail { font-size: 11px; color: rgba(122,74,26,0.85); margin-top: 6px; }
 
     .action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
     .action-btn {
@@ -480,30 +482,72 @@
       -webkit-tap-highlight-color: transparent;
     }
     .action-btn.primary { border: none; background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: #1a1208; }
-    .action-btn.ghost { border: 1px solid rgba(201,169,110,0.35); background: transparent; color: var(--gold); }
+    .action-btn.ghost { border: 1px solid rgba(139,74,34,0.35); background: transparent; color: var(--gold); }
   
     /* NIVEL INTERMEDIO */
     .tabs-2 { margin-top: 8px; }
     .int-explica {
       margin-top: 10px; padding: 18px; border-radius: 18px;
-      border: 1px solid rgba(201,169,110,0.2); background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(139,74,34,0.25); background: #FFFFFF;
     }
     .int-dibujo { display: block; width: 100%; max-width: 240px; margin: 0 auto; }
-    .int-leyenda { display: flex; justify-content: center; gap: 18px; font-size: 11px; color: rgba(255,255,255,0.6); margin: 8px 0 6px; }
+    .int-leyenda { display: flex; justify-content: center; gap: 18px; font-size: 11px; color: rgba(59,36,18,0.72); margin: 8px 0 6px; }
     .int-dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
-    .int-explica p { font-size: 13px; color: rgba(255,255,255,0.7); line-height: 1.6; margin-top: 10px; }
+    .int-explica p { font-size: 13px; color: rgba(59,36,18,0.88); line-height: 1.6; margin-top: 10px; }
     .int-explica strong { color: var(--gold-light); }
     .int-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
-    .int-paso { padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .int-paso { padding: 12px 0; border-bottom: 1px solid rgba(139,74,34,0.2); }
     .int-paso-tit { font-size: 13px; font-weight: 700; color: var(--gold-light); }
     .int-paso-tit span {
       display: inline-flex; align-items: center; justify-content: center;
       width: 20px; height: 20px; border-radius: 50%; margin-right: 8px;
       background: var(--gold); color: #1a1208; font-size: 11px;
     }
-    .int-cuenta { font-size: 14px; color: rgba(255,255,255,0.85); margin-top: 6px; line-height: 1.5; }
+    .int-cuenta { font-size: 14px; color: rgba(59,36,18,0.88); margin-top: 6px; line-height: 1.5; }
     .int-cuenta b { color: var(--gold); }
-    .int-expl { font-size: 11px; color: rgba(201,169,110,0.6); margin-top: 4px; line-height: 1.5; }
+    .int-expl { font-size: 11px; color: rgba(122,74,26,0.85); margin-top: 4px; line-height: 1.5; }
+
+    /* ═══ DISEÑO SEBROX (encabezado marrón, contenido crema, letra Fira Sans) ═══ */
+    .header {
+      background: linear-gradient(160deg, #5C2F16 0%, #3A1E0D 100%);
+      border: none; border-radius: 0 0 28px 28px;
+      box-shadow: 0 8px 24px rgba(58,30,13,0.35);
+    }
+    .logo-circle { width: 104px; height: 104px; filter: drop-shadow(0 6px 16px rgba(0,0,0,0.35)); }
+    .logo-circle img { border-radius: 22px; }
+    .header h1 { color: #F6E3BC; font-weight: 800; letter-spacing: 6px; font-size: 26px; }
+    .header p { color: #E0B66A; font-weight: 500; }
+    .section-label { color: #8B4A22; font-weight: 700; font-size: 12px; }
+    .tab-btn { background: #FFFFFF; border: 1px solid #E8D6B5; color: #87674A; font-weight: 600; box-shadow: 0 2px 8px rgba(80,40,10,0.06); }
+    .tab-btn.active { background: #8B4A22; border-color: #8B4A22; color: #FFF6E6; }
+    .resin-btn { box-shadow: 0 2px 8px rgba(80,40,10,0.06); }
+    .resin-btn.active { background: rgba(201,149,74,0.18); border-color: #8B4A22; color: var(--ink); }
+    .resin-btn .rb-title { font-weight: 700; }
+    .input-wrap input, .field input, .field select, .acc-row input { background: #FFFFFF; border-color: #E2CDA6; color: var(--ink); font-weight: 600; }
+    .field select { background-color: #FFFFFF; }
+    .unit-toggle button.active { background: rgba(201,149,74,0.22); color: var(--ink); }
+    .calc-btn, .action-btn.primary {
+      background: linear-gradient(135deg, #C9954A 0%, #8B5E2A 100%); color: #FFF8EA;
+      font-weight: 700; text-shadow: 0 1px 2px rgba(60,30,10,0.35);
+      box-shadow: 0 6px 18px rgba(139,94,42,0.35);
+    }
+    .result-card, .presu-intro, .timer-idle, .timer-active, .timer-done, .int-explica {
+      background: #FFFFFF; border-color: #E8D6B5; box-shadow: 0 6px 22px rgba(80,40,10,0.08);
+    }
+    .result-header { background: rgba(201,149,74,0.14); border-color: #E8D6B5; }
+    .result-header .rh-title { color: #8B4A22; font-weight: 700; }
+    .step-row .sr-val { color: var(--ink); }
+    .step-row.highlight .sr-val { color: #8B4A22; }
+    .comp-card { background: #FBF4E7 !important; border: 1px solid #E8D6B5 !important; }
+    .comp-card .cc-val { font-weight: 700; }
+    .tip-box { background: rgba(201,149,74,0.14); color: var(--ink); }
+    .timer-idle span.t1, .timer-idle span.t2 { color: #8B4A22; font-weight: 700; }
+    .start-btn, .new-session-btn { border-color: #8B4A22; color: #8B4A22; }
+    #timer-phase-label { color: #8B4A22 !important; font-weight: 700; }
+    .reset-btn { border-color: rgba(139,74,34,0.3); color: #87674A; }
+    .footer, .footer strong { color: #9A7B5C; }
+    .ios-card h3, .ios-card { color: var(--ink); }
+    #install-banner { background: #FFFDF8; border-top-color: #E2CDA6; box-shadow: 0 -6px 20px rgba(80,40,10,0.12); }
   </style>
 </head>
 <body>
@@ -656,17 +700,17 @@
 
     <div class="timer-active hidden" id="timer-active">
       <svg id="timer-svg" width="130" height="130" viewBox="0 0 130 130">
-        <circle cx="65" cy="65" r="54" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="8"/>
+        <circle cx="65" cy="65" r="54" fill="none" stroke="rgba(139,74,34,0.14)" stroke-width="8"/>
         <circle id="timer-arc" cx="65" cy="65" r="54" fill="none"
-          stroke="#c9a96e" stroke-width="8"
+          stroke="#C9954A" stroke-width="8"
           stroke-dasharray="339.29 339.29"
           stroke-linecap="round"
           transform="rotate(-90 65 65)"
           class="timer-arc"/>
-        <text id="timer-text" x="65" y="60" text-anchor="middle" fill="white" font-size="22" font-family="'Playfair Display',serif" font-weight="700">05:00</text>
-        <text id="timer-sub" x="65" y="80" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="10" font-family="'DM Sans',sans-serif">restante</text>
+        <text id="timer-text" x="65" y="60" text-anchor="middle" fill="#3B2412" font-size="22" font-family="'Fira Sans',sans-serif" font-weight="700">05:00</text>
+        <text id="timer-sub" x="65" y="80" text-anchor="middle" fill="rgba(59,36,18,0.6)" font-size="10" font-family="'Fira Sans',sans-serif">restante</text>
       </svg>
-      <div style="color:rgba(255,255,255,0.7);font-size:13px;letter-spacing:1px;text-transform:uppercase;margin-top:8px" id="timer-phase-label"></div>
+      <div style="color:rgba(59,36,18,0.88);font-size:13px;letter-spacing:1px;text-transform:uppercase;margin-top:8px" id="timer-phase-label"></div>
       <div class="ta-note" id="timer-note"></div>
       <br/>
       <button class="reset-btn" onclick="resetTimer()">✕ Reiniciar</button>
@@ -692,7 +736,7 @@
     <p>Calculá cuánto cobrar tus piezas con el criterio Sebrox: costos, rango de precio según tu perfil de vendedor y presupuesto listo para enviar a tu cliente.</p>
     <p style="margin-top:6px">Incluye también <strong style="color:var(--gold-light)">🖼️ Imágenes para vinilo</strong>: elegí, ajustá la medida y descargá la plancha lista para la gráfica.</p>
 
-    <div style="margin-top:18px;padding:16px;border-radius:14px;background:rgba(0,0,0,0.25)">
+    <div style="margin-top:18px;padding:16px;border-radius:14px;background:rgba(139,90,40,0.07)">
       <div style="display:inline-block;font-size:10px;letter-spacing:2px;font-weight:700;color:#1a1208;background:var(--gold);padding:4px 10px;border-radius:50px;text-transform:uppercase">🚀 Precio de lanzamiento</div>
       <div style="font-family:var(--serif);font-size:32px;font-weight:900;color:var(--gold-light);margin-top:8px">$ 19.200</div>
       <div style="font-size:11px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-top:2px">Pago único · para siempre</div>
@@ -704,15 +748,15 @@
     <div class="field" style="margin-top:10px">
       <input type="text" id="lock-code" placeholder="SBX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" style="text-align:center;letter-spacing:2px" />
     </div>
-    <div id="lock-error" class="hidden" style="font-size:12px;color:#e8a07a;margin-top:8px">El código no es válido. Revisalo e intentá de nuevo.</div>
+    <div id="lock-error" class="hidden" style="font-size:12px;color:#A9471F;margin-top:8px">El código no es válido. Revisalo e intentá de nuevo.</div>
     <button class="calc-btn" style="margin-top:14px" onclick="desbloquear()">DESBLOQUEAR</button>
     <p style="margin-top:16px">¿Pagaste y no te llegó el código? Escribinos por Instagram:<br><a href="https://instagram.com/sebrox.ar" target="_blank" rel="noopener" style="color:var(--gold)">@sebrox.ar</a></p>
   </div>
 
   <div id="presu-content" class="hidden">
 
-  <div id="aviso-guardado" class="hidden" style="margin-top:20px;padding:14px 16px;border-radius:14px;border:1px solid rgba(232,160,122,0.5);background:rgba(232,160,122,0.1);font-size:12px;line-height:1.6;color:rgba(255,255,255,0.75)">
-    ⚠️ <strong style="color:#e8a07a">Tu navegador no deja guardar el desbloqueo</strong> (puede estar en modo incógnito o privado, o con el guardado de datos bloqueado). Funciona ahora, pero cuando lo cierres te va a pedir el código de nuevo.<br>
+  <div id="aviso-guardado" class="hidden" style="margin-top:20px;padding:14px 16px;border-radius:14px;border:1px solid rgba(232,160,122,0.5);background:rgba(232,160,122,0.1);font-size:12px;line-height:1.6;color:rgba(59,36,18,0.88)">
+    ⚠️ <strong style="color:#A9471F">Tu navegador no deja guardar el desbloqueo</strong> (puede estar en modo incógnito o privado, o con el guardado de datos bloqueado). Funciona ahora, pero cuando lo cierres te va a pedir el código de nuevo.<br>
     Para que quede guardado, abrí la app desde Chrome o Safari en modo normal, o instalala en tu pantalla de inicio. Guardá el mail con tu código.
   </div>
 
@@ -848,7 +892,7 @@
       <div class="divider"></div>
 
       <div class="section-label" style="margin-bottom:4px">¿Qué perfil de vendedor querés ser?</div>
-      <div style="font-size:12px;color:rgba(255,255,255,0.45);line-height:1.5;margin-bottom:4px">Tocá el que va con vos para enviarle ese precio a tu cliente.</div>
+      <div style="font-size:12px;color:rgba(59,36,18,0.6);line-height:1.5;margin-bottom:4px">Tocá el que va con vos para enviarle ese precio a tu cliente.</div>
       <div id="perfiles"></div>
 
       <div id="mayorista" style="margin-top:18px"></div>
@@ -865,11 +909,11 @@
       <button class="action-btn ghost" style="width:100%;margin-top:10px" onclick="nuevoPresupuesto()">Nuevo presupuesto</button>
 
       <!-- ARMAR PDF DEL PRESUPUESTO -->
-      <div id="pdf-presu" class="hidden" style="margin-top:20px;padding:16px;border-radius:14px;border:1px solid rgba(201,169,110,0.3);background:rgba(0,0,0,0.2)">
+      <div id="pdf-presu" class="hidden" style="margin-top:20px;padding:16px;border-radius:14px;border:1px solid rgba(139,74,34,0.3);background:rgba(139,90,40,0.07)">
         <div class="section-label">📄 Presupuesto en PDF</div>
-        <div style="font-size:11px;color:rgba(255,255,255,0.45);margin-top:4px">Sale con el precio del perfil que elegiste arriba.</div>
+        <div style="font-size:11px;color:rgba(59,36,18,0.6);margin-top:4px">Sale con el precio del perfil que elegiste arriba.</div>
 
-        <div style="font-size:11px;letter-spacing:1.5px;color:var(--gold);text-transform:uppercase;margin-top:16px">Tus datos <span style="color:rgba(255,255,255,0.35);letter-spacing:0;text-transform:none">· se guardan para la próxima</span></div>
+        <div style="font-size:11px;letter-spacing:1.5px;color:var(--gold);text-transform:uppercase;margin-top:16px">Tus datos <span style="color:rgba(59,36,18,0.6);letter-spacing:0;text-transform:none">· se guardan para la próxima</span></div>
         <div class="field"><label for="pp-emp">Nombre de tu emprendimiento</label><input type="text" id="pp-emp" placeholder="ej: Resina Laura" /></div>
         <div class="field"><label for="pp-contacto">Contacto</label><input type="text" id="pp-contacto" placeholder="ej: WhatsApp 11 2345-6789 · @resinalaura" /></div>
         <div class="field">
@@ -1026,7 +1070,7 @@
     <div class="field" style="margin-top:16px">
       <input type="text" id="inter-clave" placeholder="Clave" autocomplete="off" autocapitalize="characters" spellcheck="false" style="text-align:center;letter-spacing:2px" />
     </div>
-    <div id="inter-error" class="hidden" style="font-size:12px;color:#e8a07a;margin-top:8px">La clave no es correcta. Revisala e intentá de nuevo.</div>
+    <div id="inter-error" class="hidden" style="font-size:12px;color:#A9471F;margin-top:8px">La clave no es correcta. Revisala e intentá de nuevo.</div>
     <button class="calc-btn" style="margin-top:14px" onclick="interDesbloquear()">ENTRAR</button>
   </div>
 
@@ -1047,23 +1091,23 @@
           <!-- resina cuerpo -->
           <rect x="45" y="74" width="130" height="130" fill="rgba(201,169,110,0.55)"/>
           <!-- frasco: cuello y cuerpo -->
-          <rect x="85" y="40" width="50" height="40" rx="3" fill="#2c1e0a" stroke="rgba(255,255,255,0.7)" stroke-width="2"/>
-          <rect x="55" y="74" width="110" height="130" rx="10" fill="#2c1e0a" stroke="rgba(255,255,255,0.7)" stroke-width="2"/>
+          <rect x="85" y="40" width="50" height="40" rx="3" fill="#FFFFFF" stroke="rgba(59,36,18,0.55)" stroke-width="2"/>
+          <rect x="55" y="74" width="110" height="130" rx="10" fill="#FFFFFF" stroke="rgba(59,36,18,0.55)" stroke-width="2"/>
           <!-- aro y rosca -->
-          <rect x="78" y="32" width="64" height="8" rx="2" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2"/>
-          <rect x="88" y="10" width="44" height="22" rx="2" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="2" stroke-dasharray="4 3"/>
+          <rect x="78" y="32" width="64" height="8" rx="2" fill="none" stroke="rgba(59,36,18,0.55)" stroke-width="2"/>
+          <rect x="88" y="10" width="44" height="22" rx="2" fill="none" stroke="rgba(59,36,18,0.55)" stroke-width="2" stroke-dasharray="4 3"/>
           <!-- acetato -->
-          <line x1="45" y1="34" x2="45" y2="204" stroke="#e8d5b0" stroke-width="3"/>
-          <line x1="175" y1="34" x2="175" y2="204" stroke="#e8d5b0" stroke-width="3"/>
-          <line x1="38" y1="206" x2="182" y2="206" stroke="#e8d5b0" stroke-width="4"/>
+          <line x1="45" y1="34" x2="45" y2="204" stroke="#8B4A22" stroke-width="3"/>
+          <line x1="175" y1="34" x2="175" y2="204" stroke="#8B4A22" stroke-width="3"/>
+          <line x1="38" y1="206" x2="182" y2="206" stroke="#8B4A22" stroke-width="4"/>
           <!-- textos -->
-          <text x="110" y="62" text-anchor="middle" fill="#e8d5b0" font-size="10" font-family="DM Sans, sans-serif">CUELLO</text>
-          <text x="110" y="140" text-anchor="middle" fill="#e8d5b0" font-size="11" font-family="DM Sans, sans-serif">FRASCO</text>
-          <text x="110" y="226" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="9" font-family="DM Sans, sans-serif">acetato + base sellada con silicona</text>
+          <text x="110" y="62" text-anchor="middle" fill="#3B2412" font-size="10" font-family="Fira Sans, sans-serif">CUELLO</text>
+          <text x="110" y="140" text-anchor="middle" fill="#3B2412" font-size="11" font-family="Fira Sans, sans-serif">FRASCO</text>
+          <text x="110" y="226" text-anchor="middle" fill="rgba(59,36,18,0.6)" font-size="9" font-family="Fira Sans, sans-serif">acetato + base sellada con silicona</text>
         </svg>
         <div class="int-leyenda">
           <div><span class="int-dot" style="background:rgba(201,169,110,0.8)"></span>Resina</div>
-          <div><span class="int-dot" style="background:#e8d5b0"></span>Acetato</div>
+          <div><span class="int-dot" style="background:#8B4A22"></span>Acetato</div>
         </div>
         <p>Es como poner un vaso adentro de otro más grande: la resina llena <strong>solo el espacio entre el frasco y el acetato</strong>. Lo calculamos en dos partes:</p>
         <p><strong>1. Cuerpo:</strong> una capa finita alrededor del frasco (los mm de espesor que elijas).</p>
@@ -1128,9 +1172,9 @@
         </div>
         <div class="divider"></div>
         <div class="comp-grid">
-          <div class="comp-card" style="border:1px solid rgba(201,169,110,0.2)">
+          <div class="comp-card" style="border:1px solid rgba(139,74,34,0.25)">
             <div class="cc-sub">Resina base</div><div class="cc-label">Componente A</div>
-            <div class="cc-val" style="color:#c9a96e" id="int-a"></div><div class="cc-unit">gramos</div>
+            <div class="cc-val" style="color:#B07A35" id="int-a"></div><div class="cc-unit">gramos</div>
           </div>
           <div class="comp-card" style="border:1px solid rgba(139,94,42,0.2)">
             <div class="cc-sub">Catalizador</div><div class="cc-label">Componente B</div>
@@ -1262,10 +1306,10 @@
       }
       comp.innerHTML = `
         <div class="comp-grid">
-          <div class="comp-card" style="border:1px solid rgba(201,169,110,0.2)">
+          <div class="comp-card" style="border:1px solid rgba(139,74,34,0.25)">
             <div class="cc-sub">Resina base</div>
             <div class="cc-label">Componente A</div>
-            <div class="cc-val" style="color:#c9a96e">${compA.toFixed(1)}</div>
+            <div class="cc-val" style="color:#B07A35">${compA.toFixed(1)}</div>
             <div class="cc-unit">gramos</div>
           </div>
           <div class="comp-card" style="border:1px solid rgba(139,94,42,0.2)">
@@ -1345,7 +1389,7 @@
   function tick() {
     const remaining = Math.max(0, Math.round((phaseEnd - Date.now()) / 1000));
     const isMezcla = timerPhase === 'mezcla';
-    updateArc(remaining, isMezcla ? MEZCLA : VENTANA, isMezcla ? '#c9a96e' : '#e8d5b0');
+    updateArc(remaining, isMezcla ? MEZCLA : VENTANA, isMezcla ? '#C9954A' : '#8B4A22');
     if (remaining <= 0) {
       clearInterval(timerInterval);
       if (timerPhase === 'mezcla') {
@@ -1507,22 +1551,22 @@
     const vasos = MARMOL_VASOS.map(v => ({ ...v, gr: redondear(total * v.g / MARMOL_BASE) }));
     const predominante = redondear(total - vasos.reduce((s, v) => s + v.gr, 0));
     const fila = (vaso, pig, gr, destacado) => `
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.05)">
-        <div><div style="font-size:13px;color:${destacado ? 'var(--gold-light)' : 'rgba(255,255,255,0.75)'};font-weight:${destacado ? 700 : 400}">${vaso}</div>
-        <div style="font-size:11px;color:rgba(201,169,110,0.65)">${pig}</div></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid rgba(139,74,34,0.2)">
+        <div><div style="font-size:13px;color:${destacado ? 'var(--gold-light)' : 'rgba(59,36,18,0.88)'};font-weight:${destacado ? 700 : 400}">${vaso}</div>
+        <div style="font-size:11px;color:rgba(122,74,26,0.85)">${pig}</div></div>
         <div style="font-family:var(--serif);font-size:18px;font-weight:700;color:var(--gold-light);white-space:nowrap">${fmtNum(gr)} g</div>
       </div>`;
     el.innerHTML = `
-      <div style="margin-top:12px;padding:16px;border-radius:14px;border:1px solid rgba(201,169,110,0.3);background:linear-gradient(135deg,rgba(201,169,110,0.1),rgba(139,94,42,0.06))">
+      <div style="margin-top:12px;padding:16px;border-radius:14px;border:1px solid rgba(139,74,34,0.3);background:linear-gradient(135deg,rgba(201,169,110,0.1),rgba(139,94,42,0.06))">
         <div class="section-label">🧪 Receta Sebrox · Efecto mármol</div>
-        <div style="font-size:12px;color:rgba(255,255,255,0.5);margin:4px 0 6px">
+        <div style="font-size:12px;color:rgba(59,36,18,0.72);margin:4px 0 6px">
           ${cargados > 0
             ? `Para tus <strong style="color:var(--gold-light)">${fmtNum(total)} g</strong> de mezcla, dividila así:`
             : `Base de <strong style="color:var(--gold-light)">110 g</strong> de mezcla. Cargá los gramos de resina arriba y la receta se ajusta sola a tu pieza.`}
         </div>
         ${fila('Vaso predominante', 'Mezcla con pigmento sólido / pleno', predominante, true)}
         ${vasos.map(v => fila(v.nombre, v.pig, v.gr)).join('')}
-        <div style="font-size:11px;color:rgba(201,169,110,0.6);margin-top:10px;line-height:1.5">Los gramos son de mezcla de resina (A + B) en cada vaso. Primero armá los vasos 1, 2 y 3; lo que sobra va al predominante.</div>
+        <div style="font-size:11px;color:rgba(122,74,26,0.85);margin-top:10px;line-height:1.5">Los gramos son de mezcla de resina (A + B) en cada vaso. Primero armá los vasos 1, 2 y 3; lo que sobra va al predominante.</div>
       </div>`;
   }
 
@@ -1702,11 +1746,11 @@
     document.getElementById('pr-acc-note').textContent =
       accesorios.length ? 'detalle de cada uno abajo' : 'sin accesorios';
     document.getElementById('pr-acc-detalle').innerHTML = accesorios.map(a => `
-      <div style="display:flex;justify-content:space-between;gap:10px;padding:5px 0 5px 12px;border-left:2px solid rgba(201,169,110,0.25);margin:2px 0">
-        <div style="font-size:11px;color:rgba(255,255,255,0.5)">${escapeHtml(a.nombre)} <span style="color:rgba(201,169,110,0.55)">· ${a.trae === 1
+      <div style="display:flex;justify-content:space-between;gap:10px;padding:5px 0 5px 12px;border-left:2px solid rgba(139,74,34,0.25);margin:2px 0">
+        <div style="font-size:11px;color:rgba(59,36,18,0.72)">${escapeHtml(a.nombre)} <span style="color:rgba(122,74,26,0.85)">· ${a.trae === 1
           ? `${fmtNum(a.usado)} × ${fmtMoney(a.precio)}`
           : `usaste ${fmtNum(a.usado)} de ${fmtNum(a.trae)} (pagaste ${fmtMoney(a.precio)})`}</span></div>
-        <div style="font-size:12px;color:rgba(255,255,255,0.65);white-space:nowrap">${fmtMoney(a.total)}</div>
+        <div style="font-size:12px;color:rgba(59,36,18,0.72);white-space:nowrap">${fmtMoney(a.total)}</div>
       </div>`).join('');
     document.getElementById('pr-costo').textContent = fmtMoney(costo);
     const opciones = PERFILES.map((pf, i) => {
@@ -1754,9 +1798,9 @@
     const base = costoUnit * o.mult;
     const piso = costoUnit * MAYORISTA_PISO_MULT;
     const fila = (txt, precio, extra) => `
-      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.05)">
-        <div style="font-size:13px;color:rgba(255,255,255,0.7)">${txt}${extra ? `<span style="font-size:10px;color:rgba(201,169,110,0.6);margin-left:6px">${extra}</span>` : ''}</div>
-        <div style="font-family:var(--serif);font-size:16px;font-weight:700;color:var(--gold-light);white-space:nowrap">${fmtMoney(precio)} <span style="font-family:var(--sans);font-size:10px;font-weight:400;color:rgba(255,255,255,0.35)">c/u</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:9px 0;border-bottom:1px solid rgba(139,74,34,0.2)">
+        <div style="font-size:13px;color:rgba(59,36,18,0.88)">${txt}${extra ? `<span style="font-size:10px;color:rgba(122,74,26,0.85);margin-left:6px">${extra}</span>` : ''}</div>
+        <div style="font-family:var(--serif);font-size:16px;font-weight:700;color:var(--gold-light);white-space:nowrap">${fmtMoney(precio)} <span style="font-family:var(--sans);font-size:10px;font-weight:400;color:rgba(59,36,18,0.6)">c/u</span></div>
       </div>`;
     let filas = fila(`1 a ${MAYORISTA[0].desde - 1} unidades`, base, 'precio normal');
     MAYORISTA.forEach((t, i) => {
@@ -1778,11 +1822,11 @@
       : 'Con el perfil Emprendedor tu precio al público y el de revendedor son iguales, así que al local no le queda ganancia. Para venderle a locales, elegí Profesional o Premium.';
 
     const caja = (titulo, sub, cuerpo, notaTxt) => `
-      <div style="padding:16px;border-radius:14px;border:1px solid rgba(201,169,110,0.2);background:rgba(0,0,0,0.2);margin-top:12px">
+      <div style="padding:16px;border-radius:14px;border:1px solid rgba(139,74,34,0.25);background:rgba(139,90,40,0.07);margin-top:12px">
         <div class="section-label">${titulo}</div>
-        <div style="font-size:11px;color:rgba(255,255,255,0.4);margin:4px 0 6px">${sub}</div>
+        <div style="font-size:11px;color:rgba(59,36,18,0.6);margin:4px 0 6px">${sub}</div>
         ${cuerpo}
-        <div style="font-size:11px;color:rgba(201,169,110,0.6);margin-top:10px;line-height:1.5">${notaTxt}</div>
+        <div style="font-size:11px;color:rgba(122,74,26,0.85);margin-top:10px;line-height:1.5">${notaTxt}</div>
       </div>`;
 
     el.innerHTML =
@@ -3066,7 +3110,7 @@
     // Mostrar botón de guía en el footer
     const footerEl = document.querySelector('.footer');
     const iosBtn = document.createElement('button');
-    iosBtn.style.cssText = 'margin-top:16px;background:none;border:1px solid rgba(201,169,110,0.3);color:#c9a96e;padding:10px 20px;border-radius:50px;font-size:12px;cursor:pointer;letter-spacing:1px;';
+    iosBtn.style.cssText = 'margin-top:16px;background:none;border:1px solid rgba(139,74,34,0.3);color:#8B4A22;padding:10px 20px;border-radius:50px;font-size:12px;cursor:pointer;letter-spacing:1px;';
     iosBtn.textContent = '📲 Instalar en iPhone';
     iosBtn.onclick = () => document.getElementById('ios-guide').classList.add('show');
     footerEl.appendChild(iosBtn);
