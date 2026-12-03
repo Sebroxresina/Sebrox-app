@@ -175,6 +175,16 @@
       cursor: pointer; -webkit-tap-highlight-color: transparent;
     }
     .unit-toggle button.active { background: rgba(201,169,110,0.25); color: var(--gold-light); }
+    .modo-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 10px; padding: 4px; background: #FFFFFF; border: 1px solid #E2CDA6; border-radius: 12px; }
+    .modo-toggle button { border: 0; background: transparent; border-radius: 9px; padding: 9px 6px; font-family: var(--sans); font-size: 13px; font-weight: 700; color: rgba(59,36,18,0.6); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .modo-toggle button.active { background: rgba(201,149,74,0.22); color: var(--ink); }
+    .ml-wrap { margin-top: 10px; }
+    .ml-wrap label { display: block; font-size: 10px; color: rgba(59,36,18,0.6); margin-bottom: 6px; letter-spacing: 1px; text-transform: uppercase; }
+    .ml-row { display: flex; align-items: center; gap: 10px; }
+    .ml-row input { flex: 1; min-width: 0; text-align: center; font-size: 22px; padding: 12px; border-radius: 12px; border: 1px solid #E2CDA6; background: #FFFFFF; color: var(--ink); font-weight: 700; font-family: var(--sans); outline: none; }
+    .ml-row input:focus { border-color: rgba(139,74,34,0.6); }
+    .ml-row span { font-weight: 700; color: rgba(59,36,18,0.7); }
+    .ml-explica { font-size: 12px; color: rgba(59,36,18,0.75); margin-top: 8px; line-height: 1.5; }
     .input-hint { font-size: 11px; color: rgba(122,74,26,0.85); margin-top: 8px; text-align: right; }
 
     /* CALC BUTTON */
@@ -671,6 +681,16 @@
   <!-- MEDIDAS -->
   <section>
     <div class="section-label">Medidas a resinar</div>
+    <div class="modo-toggle" role="tablist">
+      <button type="button" id="modo-medidas" class="active" onclick="cambiarModo('medidas')">Por medidas</button>
+      <button type="button" id="modo-ml" onclick="cambiarModo('ml')">Por ml (molde con agua)</button>
+    </div>
+    <div id="bloque-ml" class="ml-wrap hidden">
+      <label for="ml-agua">Cantidad de agua que entró en el molde</label>
+      <div class="ml-row"><input type="text" id="ml-agua" placeholder="ej: 300" inputmode="decimal" /><span>ml</span></div>
+      <div class="ml-explica">Llená el molde con agua y medí cuántos ml entraron. La app hace <b>ml × 1,1</b> (densidad de la resina) para saber cuántos gramos pesar de cada componente.</div>
+    </div>
+    <div id="bloque-medidas">
     <div class="inputs-grid">
       <div class="input-wrap">
         <label for="largo">Largo</label>
@@ -697,7 +717,7 @@
         </div>
       </div>
     </div>
-    <div class="input-hint">Espesor recomendado para encapsulado: 2 mm (0,2 cm)</div>
+    </div>
   </section>
 
   <!-- CALCULAR -->
@@ -711,7 +731,7 @@
     </div>
     <div class="result-body">
       <div class="step-row">
-        <div><div class="sr-label">Volumen</div><div class="sr-note">largo × ancho × espesor</div></div>
+        <div><div class="sr-label">Volumen</div><div class="sr-note" id="r-vol-nota">largo × ancho × espesor</div></div>
         <div class="sr-val" id="r-vol"></div>
       </div>
       <div class="step-row">
@@ -1389,22 +1409,39 @@
   }
 
   // ─── CALCULATE ───────────────────────────────────────────
+  let modoCalc = 'medidas';
+  function cambiarModo(m) {
+    modoCalc = m;
+    document.getElementById('modo-medidas').classList.toggle('active', m === 'medidas');
+    document.getElementById('modo-ml').classList.toggle('active', m === 'ml');
+    document.getElementById('bloque-medidas').classList.toggle('hidden', m !== 'medidas');
+    document.getElementById('bloque-ml').classList.toggle('hidden', m !== 'ml');
+  }
   function calcular() {
-    const l = medidaCm('largo');
-    const a = medidaCm('ancho');
-    const e = medidaCm('espesor');
-    if (!l || !a || !e || l <= 0 || a <= 0 || e <= 0) {
-      alert('Por favor completá todas las medidas correctamente.');
-      return;
+    let vol, subtitulo;
+    if (modoCalc === 'ml') {
+      const v = parseFloat(String(document.getElementById('ml-agua').value).replace(',', '.'));
+      if (!v || v <= 0) { alert('Poné cuántos ml de agua entraron en el molde.'); return; }
+      vol = v;
+      subtitulo = `${getResinLabel()} · ${document.getElementById('ml-agua').value.trim()} ml de agua (molde)`;
+    } else {
+      const l = medidaCm('largo');
+      const a = medidaCm('ancho');
+      const e = medidaCm('espesor');
+      if (!l || !a || !e || l <= 0 || a <= 0 || e <= 0) {
+        alert('Por favor completá todas las medidas correctamente.');
+        return;
+      }
+      vol = l * a * e;
+      subtitulo = `${getResinLabel()} · ${['largo', 'ancho', 'espesor'].map(c => document.getElementById(c).value.trim() + ' ' + unidades[c]).join(' × ')}`;
     }
-    const vol = l * a * e;
     const ml = vol;
     const total = ml * 1.1;
     lastResinGrams = Math.round(total * 10) / 10;
     refreshUseCalcBtn();
 
-    document.getElementById('result-sub').textContent =
-      `${getResinLabel()} · ${['largo', 'ancho', 'espesor'].map(c => document.getElementById(c).value.trim() + ' ' + unidades[c]).join(' × ')}`;
+    document.getElementById('result-sub').textContent = subtitulo;
+    document.getElementById('r-vol-nota').textContent = modoCalc === 'ml' ? 'medido con agua en el molde' : 'largo × ancho × espesor';
     document.getElementById('r-vol').textContent = vol.toFixed(2) + ' cm³';
     document.getElementById('r-ml').textContent = ml.toFixed(2) + ' ml';
     document.getElementById('r-total').textContent = total.toFixed(1) + ' g';
