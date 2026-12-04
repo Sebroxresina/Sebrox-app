@@ -402,6 +402,14 @@
     }
 
     /* PRESUPUESTOS */
+    .int-switch { display:flex; gap:6px; background:#fff; border-radius:14px; padding:5px; margin:4px 0 14px; box-shadow:0 2px 8px rgba(80,40,10,0.06); }
+    .int-sw { flex:1; border:0; background:transparent; border-radius:10px; padding:11px 6px; font:600 14px var(--sans); color:#6E321C; cursor:pointer; }
+    .int-sw.active { background:#3B2412; color:#F6EBD6; }
+    .int-e2-cab { display:flex; align-items:center; justify-content:space-between; gap:10px; margin:0 0 10px; }
+    .int-e2-cab b { display:block; font-size:16px; color:#3B2412; }
+    .int-e2-cab span { font-size:12px; color:rgba(59,36,18,0.65); }
+    .int-e2-abrir { font-size:12px; font-weight:600; color:#6E321C; text-decoration:none; border:1px solid rgba(110,50,28,0.3); border-radius:999px; padding:6px 10px; white-space:nowrap; }
+    #e2-frame { width:100%; height:78vh; min-height:560px; border:2px solid #3B2412; border-radius:18px; background:#f5f2ec; display:block; }
     .presu-intro {
       margin-top: 28px; padding: 20px; border-radius: 18px; text-align: center;
       border: 1px solid rgba(139,74,34,0.25);
@@ -1140,6 +1148,11 @@
   </div>
 
   <div id="inter-content" class="hidden">
+    <div class="int-switch" role="tablist">
+      <button type="button" class="int-sw active" data-p="porta" onclick="interPanel('porta')">🧴 Portajabón líquido</button>
+      <button type="button" class="int-sw" data-p="e2" onclick="interPanel('e2')">🌊 Más proyectos</button>
+    </div>
+    <div id="int-p-porta">
 
     <div class="presu-intro">
       <h2>🧴 Portajabón líquido</h2>
@@ -1258,6 +1271,15 @@
     </div>
 
     <div id="inter-timer-slot"></div>
+    </div><!-- /int-p-porta -->
+
+    <div id="int-p-e2" class="hidden">
+      <div class="int-e2-cab">
+        <div><b>Más proyectos</b><span>Calculadora circular · Mesa río · Cronómetro</span></div>
+        <a href="https://sebroxresina.github.io/sebrox---etapa2/" target="_blank" rel="noopener" class="int-e2-abrir">Abrir aparte ↗</a>
+      </div>
+      <iframe id="e2-frame" title="Sebrox Más proyectos" data-src="https://sebroxresina.github.io/sebrox---etapa2/"></iframe>
+    </div>
   </div>
 </div><!-- /view-inter -->
 
@@ -3329,6 +3351,13 @@
   document.getElementById('inter-clave').addEventListener('keydown', e => { if (e.key === 'Enter') interDesbloquear(); });
   interAplicar();
 
+  function interPanel(p) {
+    document.querySelectorAll('.int-sw').forEach(b => b.classList.toggle('active', b.dataset.p === p));
+    document.getElementById('int-p-porta').classList.toggle('hidden', p !== 'porta');
+    document.getElementById('int-p-e2').classList.toggle('hidden', p !== 'e2');
+    const fr = document.getElementById('e2-frame');
+    if (p === 'e2' && !fr.src) fr.src = fr.dataset.src;   // la Segunda Etapa se carga recién cuando la abren
+  }
   function interEspesor(btn) {
     document.querySelectorAll('#int-esp-grid .resin-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
